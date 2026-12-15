@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-manga
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mangapublishingworkflow.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-manga")
+  (:iri-base "https://itonami.cloud/ns/manga-publishing-workflow#")
+
+  (class :manga-publishing-workflow/MangaTitle
+    (:extends [:kotoba/Resource])
+    (:implements [:manga-publishing-workflow/DomainGovernedArtifact])
+    (:primary-key :manga-publishing-workflow/entityId)
+    (:required [:manga-publishing-workflow/entityId :manga-publishing-workflow/titleName :manga-publishing-workflow/authorHandle :manga-publishing-workflow/narouId :manga-publishing-workflow/isActive])
+    (:invariant "A MangaTitle must have at least one MangaChapter before it can transition to a published state.")
+    (:meaning "governs"))
+
+  (class :manga-publishing-workflow/MangaChapter
+    (:extends [:kotoba/Resource])
+    (:implements [:manga-publishing-workflow/DomainGovernedArtifact])
+    (:primary-key :manga-publishing-workflow/entityId)
+    (:required [:manga-publishing-workflow/entityId :manga-publishing-workflow/chapterNumber :manga-publishing-workflow/chapterTitle :manga-publishing-workflow/status :manga-publishing-workflow/publishedAt :manga-publishing-workflow/wordCount])
+    (:invariant "A MangaChapter cannot be published unless its parent MangaTitle is active and has at least one associated MangaTag.")
+    (:meaning "enforces"))
+
+  (class :manga-publishing-workflow/MangaTag
+    (:extends [:kotoba/Resource])
+    (:implements [:manga-publishing-workflow/DomainGovernedArtifact])
+    (:primary-key :manga-publishing-workflow/entityId)
+    (:required [:manga-publishing-workflow/entityId :manga-publishing-workflow/tagName :manga-publishing-workflow/tagCategory :manga-publishing-workflow/usageCount])
+    (:invariant "ReadingProgress.lastChapterRead must never exceed the highest published chapterNumber of the parent MangaTitle.")
+    (:meaning "monitors"))
+
+  (class :manga-publishing-workflow/ReadingProgress
+    (:extends [:kotoba/Resource])
+    (:implements [:manga-publishing-workflow/DomainGovernedArtifact])
+    (:primary-key :manga-publishing-workflow/entityId)
+    (:required [:manga-publishing-workflow/entityId :manga-publishing-workflow/readerHandle :manga-publishing-workflow/lastChapterRead :manga-publishing-workflow/progressPercent :manga-publishing-workflow/lastReadAt])
+    (:invariant "An IngestSubmission is only valid if validationPassed is true and chapterCount is greater than zero.")
+    (:meaning "validates"))
+
+  (class :manga-publishing-workflow/IngestSubmission
+    (:extends [:kotoba/Resource])
+    (:implements [:manga-publishing-workflow/DomainGovernedArtifact])
+    (:primary-key :manga-publishing-workflow/entityId)
+    (:required [:manga-publishing-workflow/entityId :manga-publishing-workflow/sourceUrl :manga-publishing-workflow/submittedAt :manga-publishing-workflow/validationPassed :manga-publishing-workflow/chapterCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of content submitted from an external source such as Narou into the publishing workflow."))
+
+  (relation :manga-publishing-workflow/titleHasChapters
+    (:from :manga-publishing-workflow/MangaTitle)
+    (:to :manga-publishing-workflow/MangaChapter)
+    (:foreign-key :manga-publishing-workflow/entityId))
+
+  (relation :manga-publishing-workflow/titleCarriesTag
+    (:from :manga-publishing-workflow/MangaTitle)
+    (:to :manga-publishing-workflow/MangaTag)
+    (:foreign-key :manga-publishing-workflow/entityId))
+
+  (relation :manga-publishing-workflow/chapterHasReadingProgress
+    (:from :manga-publishing-workflow/MangaChapter)
+    (:to :manga-publishing-workflow/ReadingProgress)
+    (:foreign-key :manga-publishing-workflow/entityId))
+
+  (relation :manga-publishing-workflow/ingestProducedChapters
+    (:from :manga-publishing-workflow/IngestSubmission)
+    (:to :manga-publishing-workflow/MangaChapter)
+    (:foreign-key :manga-publishing-workflow/entityId))
+
+  (action :manga-publishing-workflow/create-manga-title
+    (:target :manga-publishing-workflow/MangaTitle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new manga title in the publishing workflow with author handle and initial metadata."))
+
+  (action :manga-publishing-workflow/publish-chapter
+    (:target :manga-publishing-workflow/MangaChapter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a chapter from draft to published status and records the publication timestamp."))
+
+  (action :manga-publishing-workflow/add-tag-to-title
+    (:target :manga-publishing-workflow/MangaTag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Associates a classification tag with a manga title for discovery purposes."))
+
+  (action :manga-publishing-workflow/record-reading-progress
+    (:target :manga-publishing-workflow/ReadingProgress)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a reader's progress through chapters, updating the last read chapter and timestamp."))
+
+  (action :manga-publishing-workflow/submit-from-narou
+    (:target :manga-publishing-workflow/IngestSubmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingests manga content from the Narou platform, creating chapters and validating source integrity."))
+
+)
