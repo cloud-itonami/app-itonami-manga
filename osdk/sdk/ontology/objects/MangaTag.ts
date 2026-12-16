@@ -17,11 +17,15 @@ import type {
 
 export namespace MangaTag {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'tagCategory'
     | 'tagName'
     | 'updatedAt'
@@ -29,10 +33,16 @@ export namespace MangaTag {
     | 'validationDigest';
 
   export interface Links {
-    readonly taggedTitles: $SingleLinkAccessor<MangaTitle>;
+    readonly titleRef: $SingleLinkAccessor<MangaTitle>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,6 +73,24 @@ export namespace MangaTag {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +151,7 @@ export interface MangaTag extends $ObjectTypeDefinition {
     strictProps: MangaTag.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MangaTag';
-    description: 'A classification tag applied to manga titles for discovery and categorization.';
+    description: 'A classification tag that can be applied to manga titles for discovery and categorization.';
     displayName: 'Manga Tag';
     icon: {
       type: 'blueprint';
@@ -132,18 +160,24 @@ export interface MangaTag extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      taggedTitles: $ObjectMetadata.Link<MangaTitle, false>;
+      titleRef: $ObjectMetadata.Link<MangaTitle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,6 +208,24 @@ export interface MangaTag extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

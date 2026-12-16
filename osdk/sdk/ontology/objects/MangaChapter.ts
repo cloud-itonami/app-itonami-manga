@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MangaTitle } from './MangaTitle.js';
 import type { ReadingProgress } from './ReadingProgress.js';
-import type { IngestSubmission } from './IngestSubmission.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +18,47 @@ import type {
 
 export namespace MangaChapter {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'chapterNumber'
+    | 'chapterStatus'
     | 'chapterTitle'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'publishedAt'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'pageCount'
+    | 'publicationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'wordCount';
 
   export interface Links {
-    readonly parentTitle: $SingleLinkAccessor<MangaTitle>;
-    readonly readingRecords: ReadingProgress.ObjectSet;
-    readonly sourceSubmission: $SingleLinkAccessor<IngestSubmission>;
+    readonly progressRecords: ReadingProgress.ObjectSet;
+    readonly titleRef: $SingleLinkAccessor<MangaTitle>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ChapterNumber'
      */
     readonly chapterNumber: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChapterStatus'
+     */
+    readonly chapterStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,15 +98,27 @@ export namespace MangaChapter {
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'PageCount'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly pageCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationDate'
+     */
+    readonly publicationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +167,7 @@ export interface MangaChapter extends $ObjectTypeDefinition {
     strictProps: MangaChapter.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MangaChapter';
-    description: 'A single chapter belonging to a manga title, tracking its publication lifecycle.';
+    description: 'An individual chapter belonging to a manga title, tracking its publication lifecycle.';
     displayName: 'Manga Chapter';
     icon: {
       type: 'blueprint';
@@ -150,15 +176,14 @@ export interface MangaChapter extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentTitle: $ObjectMetadata.Link<MangaTitle, false>;
-      readingRecords: $ObjectMetadata.Link<ReadingProgress, true>;
-      sourceSubmission: $ObjectMetadata.Link<IngestSubmission, false>;
+      progressRecords: $ObjectMetadata.Link<ReadingProgress, true>;
+      titleRef: $ObjectMetadata.Link<MangaTitle, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +192,21 @@ export interface MangaChapter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ChapterNumber'
        */
       chapterNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChapterStatus'
+       */
+      chapterStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +246,27 @@ export interface MangaChapter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'PageCount'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      pageCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationDate'
+       */
+      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

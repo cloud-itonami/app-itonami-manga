@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitFromNarou {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chapterCount: {
-      displayName: 'ChapterCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,8 +47,38 @@ export namespace submitFromNarou {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewedAt: {
+      displayName: 'ReviewedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    sourcePlatform: {
+      displayName: 'SourcePlatform';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     sourceUrl: {
       displayName: 'SourceUrl';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    submissionStatus: {
+      displayName: 'SubmissionStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -56,7 +86,7 @@ export namespace submitFromNarou {
     submittedAt: {
       displayName: 'SubmittedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     updatedAt: {
@@ -71,19 +101,13 @@ export namespace submitFromNarou {
       nullable: false;
       type: 'string';
     };
-    validationPassed: {
-      displayName: 'ValidationPassed';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Ingests manga content from the Narou platform, creating chapters and validating source integrity.
+   * Creates an ingest submission record for manga content sourced from the Narou platform, initiating the validation pipeline.
    */
   export interface Params {
-    readonly chapterCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,21 +119,29 @@ export namespace submitFromNarou {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly sourcePlatform: ActionParam.PrimitiveType<'string'>;
+
     readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
 
-    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly submissionStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly submittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly validationPassed: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingests manga content from the Narou platform, creating chapters and validating source integrity.
+     * Creates an ingest submission record for manga content sourced from the Narou platform, initiating the validation pipeline.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitFromNarou.Params,
@@ -124,29 +156,33 @@ export namespace submitFromNarou {
 }
 
 /**
- * Ingests manga content from the Narou platform, creating chapters and validating source integrity.
+ * Creates an ingest submission record for manga content sourced from the Narou platform, initiating the validation pipeline.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [chapterCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
+ * @param {ActionParam.PrimitiveType<"string">} sourcePlatform
  * @param {ActionParam.PrimitiveType<"string">} sourceUrl
- * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
+ * @param {ActionParam.PrimitiveType<"string">} submissionStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} validationPassed
  */
 export interface submitFromNarou extends ActionDefinition<submitFromNarou.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitFromNarou';
-    description: 'Ingests manga content from the Narou platform, creating chapters and validating source integrity.';
-    displayName: 'Submit from Narou';
+    description: 'Creates an ingest submission record for manga content sourced from the Narou platform, initiating the validation pipeline.';
+    displayName: 'Submit From Narou';
     modifiedEntities: {
       IngestSubmission: {
         created: true;

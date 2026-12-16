@@ -3,6 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MangaChapter } from './MangaChapter.js';
 import type { MangaTag } from './MangaTag.js';
+import type { IngestSubmission } from './IngestSubmission.js';
+import type { ReadingProgress } from './ReadingProgress.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +22,28 @@ import type {
 
 export namespace MangaTitle {
   export type PropertyKeys =
-    | 'authorHandle'
+    | 'authorName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'genreCategory'
     | 'governanceStatus'
-    | 'isActive'
-    | 'narouId'
+    | 'isSerialized'
+    | 'ontologyVerificationState'
+    | 'publicationStatus'
+    | 'repositoryAnchorId'
     | 'titleName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly chapters: MangaChapter.ObjectSet;
+    readonly progressRecord: $SingleLinkAccessor<ReadingProgress>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceSubmission: $SingleLinkAccessor<IngestSubmission>;
     readonly tags: MangaTag.ObjectSet;
   }
 
@@ -39,9 +51,15 @@ export namespace MangaTitle {
     /**
      *   property status: active
      *
-     *   display name: 'AuthorHandle'
+     *   display name: 'AuthorName'
      */
-    readonly authorHandle: $PropType['string'] | undefined;
+    readonly authorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,21 +87,39 @@ export namespace MangaTitle {
     /**
      *   property status: active
      *
+     *   display name: 'GenreCategory'
+     */
+    readonly genreCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsSerialized'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isSerialized: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NarouId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly narouId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationStatus'
+     */
+    readonly publicationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +168,7 @@ export interface MangaTitle extends $ObjectTypeDefinition {
     strictProps: MangaTitle.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MangaTitle';
-    description: 'A manga work registered in the publishing workflow, identified by its AT Protocol record key.';
+    description: 'A manga work registered in the publishing workflow, serving as the root entity for chapters and tags.';
     displayName: 'Manga Title';
     icon: {
       type: 'blueprint';
@@ -141,13 +177,17 @@ export interface MangaTitle extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       chapters: $ObjectMetadata.Link<MangaChapter, true>;
+      progressRecord: $ObjectMetadata.Link<ReadingProgress, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceSubmission: $ObjectMetadata.Link<IngestSubmission, false>;
       tags: $ObjectMetadata.Link<MangaTag, true>;
     };
     pluralDisplayName: '';
@@ -157,9 +197,15 @@ export interface MangaTitle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AuthorHandle'
+       *   display name: 'AuthorName'
        */
-      authorHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      authorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,21 +233,39 @@ export interface MangaTitle extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GenreCategory'
+       */
+      genreCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsSerialized'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSerialized: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NarouId'
+       *   display name: 'OntologyVerificationState'
        */
-      narouId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationStatus'
+       */
+      publicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

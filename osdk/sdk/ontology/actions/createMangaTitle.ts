@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace createMangaTitle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    authorHandle: {
-      displayName: 'AuthorHandle';
+    authorName: {
+      displayName: 'AuthorName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -41,22 +47,40 @@ export namespace createMangaTitle {
       nullable: false;
       type: 'string';
     };
+    genreCategory: {
+      displayName: 'GenreCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isSerialized: {
+      displayName: 'IsSerialized';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    narouId: {
-      displayName: 'NarouId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicationStatus: {
+      displayName: 'PublicationStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     titleName: {
@@ -80,10 +104,12 @@ export namespace createMangaTitle {
   };
 
   /**
-   * Registers a new manga title in the publishing workflow with author handle and initial metadata.
+   * Registers a new manga title in the publishing workflow with required metadata including title name, author, and genre.
    */
   export interface Params {
-    readonly authorHandle: ActionParam.PrimitiveType<'string'>;
+    readonly authorName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,11 +119,17 @@ export namespace createMangaTitle {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly genreCategory: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSerialized?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly narouId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publicationStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly titleName: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +141,7 @@ export namespace createMangaTitle {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new manga title in the publishing workflow with author handle and initial metadata.
+     * Registers a new manga title in the publishing workflow with required metadata including title name, author, and genre.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: createMangaTitle.Params,
@@ -124,20 +156,24 @@ export namespace createMangaTitle {
 }
 
 /**
- * Registers a new manga title in the publishing workflow with author handle and initial metadata.
+ * Registers a new manga title in the publishing workflow with required metadata including title name, author, and genre.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} authorHandle
+ * @param {ActionParam.PrimitiveType<"string">} authorName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} genreCategory
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} narouId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSerialized]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [publicationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} titleName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace createMangaTitle {
 export interface createMangaTitle extends ActionDefinition<createMangaTitle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'createMangaTitle';
-    description: 'Registers a new manga title in the publishing workflow with author handle and initial metadata.';
+    description: 'Registers a new manga title in the publishing workflow with required metadata including title name, author, and genre.';
     displayName: 'Create Manga Title';
     modifiedEntities: {
       MangaTitle: {

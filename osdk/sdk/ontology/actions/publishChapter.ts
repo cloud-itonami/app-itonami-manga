@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishChapter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     chapterNumber: {
       displayName: 'ChapterNumber';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    chapterStatus: {
+      displayName: 'ChapterStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     chapterTitle: {
       displayName: 'ChapterTitle';
@@ -53,16 +65,28 @@ export namespace publishChapter {
       nullable: false;
       type: 'string';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pageCount: {
+      displayName: 'PageCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    publicationDate: {
+      displayName: 'PublicationDate';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    status: {
-      displayName: 'Status';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +110,14 @@ export namespace publishChapter {
   };
 
   /**
-   * Transitions a chapter from draft to published status and records the publication timestamp.
+   * Transitions a manga chapter from draft status to published, recording the publication date and updating the parent title's serialization status.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly chapterNumber: ActionParam.PrimitiveType<'integer'>;
+
+    readonly chapterStatus?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly chapterTitle: ActionParam.PrimitiveType<'string'>;
 
@@ -103,9 +131,13 @@ export namespace publishChapter {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly pageCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly publicationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace publishChapter {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a chapter from draft to published status and records the publication timestamp.
+     * Transitions a manga chapter from draft status to published, recording the publication date and updating the parent title's serialization status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishChapter.Params,
@@ -132,21 +164,25 @@ export namespace publishChapter {
 }
 
 /**
- * Transitions a chapter from draft to published status and records the publication timestamp.
+ * Transitions a manga chapter from draft status to published, recording the publication date and updating the parent title's serialization status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} chapterNumber
+ * @param {ActionParam.PrimitiveType<"string">} [chapterStatus]
  * @param {ActionParam.PrimitiveType<"string">} chapterTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} pageCount
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publicationDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"integer">} [wordCount]
@@ -154,7 +190,7 @@ export namespace publishChapter {
 export interface publishChapter extends ActionDefinition<publishChapter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishChapter';
-    description: 'Transitions a chapter from draft to published status and records the publication timestamp.';
+    description: "Transitions a manga chapter from draft status to published, recording the publication date and updating the parent title's serialization status.";
     displayName: 'Publish Chapter';
     modifiedEntities: {
       MangaChapter: {
