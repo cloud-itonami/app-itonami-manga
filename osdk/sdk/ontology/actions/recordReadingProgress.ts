@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordReadingProgress {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completionPercentage: {
+      displayName: 'CompletionPercentage';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +53,11 @@ export namespace recordReadingProgress {
       nullable: false;
       type: 'string';
     };
-    lastChapterRead: {
-      displayName: 'LastChapterRead';
+    isCompleted: {
+      displayName: 'IsCompleted';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'boolean';
     };
     lastReadAt: {
       displayName: 'LastReadAt';
@@ -53,17 +65,35 @@ export namespace recordReadingProgress {
       nullable: true;
       type: 'timestamp';
     };
-    progressPercent: {
-      displayName: 'ProgressPercent';
+    lastReadChapter: {
+      displayName: 'LastReadChapter';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
-    readerHandle: {
-      displayName: 'ReaderHandle';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    readerId: {
+      displayName: 'ReaderId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalSessions: {
+      displayName: 'TotalSessions';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +110,13 @@ export namespace recordReadingProgress {
   };
 
   /**
-   * Logs a reader's progress through chapters, updating the last read chapter and timestamp.
+   * Logs a reader's reading session, updating the last read chapter, completion percentage, and session count.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completionPercentage: ActionParam.PrimitiveType<'double'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +127,19 @@ export namespace recordReadingProgress {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastChapterRead: ActionParam.PrimitiveType<'integer'>;
+    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly lastReadAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly progressPercent: ActionParam.PrimitiveType<'double'>;
+    readonly lastReadChapter: ActionParam.PrimitiveType<'integer'>;
 
-    readonly readerHandle: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly readerId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalSessions?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace recordReadingProgress {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a reader's progress through chapters, updating the last read chapter and timestamp.
+     * Logs a reader's reading session, updating the last read chapter, completion percentage, and session count.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordReadingProgress.Params,
@@ -124,28 +164,33 @@ export namespace recordReadingProgress {
 }
 
 /**
- * Logs a reader's progress through chapters, updating the last read chapter and timestamp.
+ * Logs a reader's reading session, updating the last read chapter, completion percentage, and session count.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} completionPercentage
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} lastChapterRead
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastReadAt]
- * @param {ActionParam.PrimitiveType<"double">} progressPercent
- * @param {ActionParam.PrimitiveType<"string">} readerHandle
+ * @param {ActionParam.PrimitiveType<"integer">} lastReadChapter
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} readerId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [totalSessions]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordReadingProgress extends ActionDefinition<recordReadingProgress.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordReadingProgress';
-    description: "Logs a reader's progress through chapters, updating the last read chapter and timestamp.";
+    description: "Logs a reader's reading session, updating the last read chapter, completion percentage, and session count.";
     displayName: 'Record Reading Progress';
     modifiedEntities: {
       ReadingProgress: {

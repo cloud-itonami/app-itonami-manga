@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MangaChapter } from './MangaChapter.js';
+import type { MangaTitle } from './MangaTitle.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,33 @@ import type {
 
 export namespace IngestSubmission {
   export type PropertyKeys =
-    | 'chapterCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewedAt'
+    | 'sourcePlatform'
     | 'sourceUrl'
+    | 'submissionStatus'
     | 'submittedAt'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'validationPassed';
+    | 'validationDigest';
 
   export interface Links {
-    readonly producedChapters: MangaChapter.ObjectSet;
+    readonly producedTitles: MangaTitle.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChapterCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chapterCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +77,39 @@ export namespace IngestSubmission {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewedAt'
+     */
+    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourcePlatform'
+     */
+    readonly sourcePlatform: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SourceUrl'
      */
     readonly sourceUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmissionStatus'
+     */
+    readonly submissionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,12 +128,6 @@ export namespace IngestSubmission {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidationPassed'
-     */
-    readonly validationPassed: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +158,7 @@ export interface IngestSubmission extends $ObjectTypeDefinition {
     strictProps: IngestSubmission.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IngestSubmission';
-    description: 'A record of content submitted from an external source such as Narou into the publishing workflow.';
+    description: 'A submission record for manga content ingested from external sources such as Narou.';
     displayName: 'Ingest Submission';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface IngestSubmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedChapters: $ObjectMetadata.Link<MangaChapter, true>;
+      producedTitles: $ObjectMetadata.Link<MangaTitle, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +182,9 @@ export interface IngestSubmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChapterCount'
+       *   display name: 'CanonicalTargetId'
        */
-      chapterCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +218,39 @@ export interface IngestSubmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewedAt'
+       */
+      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourcePlatform'
+       */
+      sourcePlatform: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SourceUrl'
        */
       sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmissionStatus'
+       */
+      submissionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,12 +269,6 @@ export interface IngestSubmission extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidationPassed'
-       */
-      validationPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.IngestSubmission';
     status: 'ACTIVE';

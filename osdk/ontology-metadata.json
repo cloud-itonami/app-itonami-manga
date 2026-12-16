@@ -2,7 +2,7 @@
   "actionTypes": {
     "add-tag-to-title": {
       "apiName": "add-tag-to-title",
-      "description": "Associates a classification tag with a manga title for discovery purposes.",
+      "description": "Associates a classification tag with a manga title to improve discoverability and categorization.",
       "displayName": "Add Tag to Title",
       "operations": [
         {
@@ -11,162 +11,13 @@
         }
       ],
       "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "tagCategory": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TagCategory",
-          "required": true,
-          "typeClasses": []
-        },
-        "tagName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TagName",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "usageCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "UsageCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.add-tag-to-title",
-      "status": "ACTIVE"
-    },
-    "create-manga-title": {
-      "apiName": "create-manga-title",
-      "description": "Registers a new manga title in the publishing workflow with author handle and initial metadata.",
-      "displayName": "Create Manga Title",
-      "operations": [
-        {
-          "objectTypeApiName": "MangaTitle",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "authorHandle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AuthorHandle",
-          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -267,13 +118,234 @@
           "required": false,
           "typeClasses": []
         },
-        "narouId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NarouId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tagCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TagCategory",
           "required": true,
+          "typeClasses": []
+        },
+        "tagName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TagName",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "usageCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "UsageCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.add-tag-to-title",
+      "status": "ACTIVE"
+    },
+    "create-manga-title": {
+      "apiName": "create-manga-title",
+      "description": "Registers a new manga title in the publishing workflow with required metadata including title name, author, and genre.",
+      "displayName": "Create Manga Title",
+      "operations": [
+        {
+          "objectTypeApiName": "MangaTitle",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "authorName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AuthorName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "genreCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GenreCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isSerialized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSerialized",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "titleName": {
@@ -309,7 +381,7 @@
     },
     "publish-chapter": {
       "apiName": "publish-chapter",
-      "description": "Transitions a chapter from draft to published status and records the publication timestamp.",
+      "description": "Transitions a manga chapter from draft status to published, recording the publication date and updating the parent title's serialization status.",
       "displayName": "Publish Chapter",
       "operations": [
         {
@@ -318,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "chapterNumber": {
           "dataType": {
             "type": "integer"
@@ -325,6 +406,15 @@
           "description": "",
           "displayName": "ChapterNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "chapterStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChapterStatus",
+          "required": false,
           "typeClasses": []
         },
         "chapterTitle": {
@@ -425,22 +515,40 @@
             }
           }
         },
-        "publishedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PublishedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pageCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PageCount",
           "required": true,
+          "typeClasses": []
+        },
+        "publicationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublicationDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +584,7 @@
     },
     "record-reading-progress": {
       "apiName": "record-reading-progress",
-      "description": "Logs a reader's progress through chapters, updating the last read chapter and timestamp.",
+      "description": "Logs a reader's reading session, updating the last read chapter, completion percentage, and session count.",
       "displayName": "Record Reading Progress",
       "operations": [
         {
@@ -485,6 +593,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completionPercentage": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CompletionPercentage",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -574,13 +700,13 @@
             }
           }
         },
-        "lastChapterRead": {
+        "isCompleted": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastChapterRead",
-          "required": true,
+          "displayName": "IsCompleted",
+          "required": false,
           "typeClasses": []
         },
         "lastReadAt": {
@@ -592,22 +718,49 @@
           "required": false,
           "typeClasses": []
         },
-        "progressPercent": {
+        "lastReadChapter": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "ProgressPercent",
+          "displayName": "LastReadChapter",
           "required": true,
           "typeClasses": []
         },
-        "readerHandle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReaderHandle",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "readerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReaderId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalSessions": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalSessions",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -634,8 +787,8 @@
     },
     "submit-from-narou": {
       "apiName": "submit-from-narou",
-      "description": "Ingests manga content from the Narou platform, creating chapters and validating source integrity.",
-      "displayName": "Submit from Narou",
+      "description": "Creates an ingest submission record for manga content sourced from the Narou platform, initiating the validation pipeline.",
+      "displayName": "Submit From Narou",
       "operations": [
         {
           "objectTypeApiName": "IngestSubmission",
@@ -643,12 +796,12 @@
         }
       ],
       "parameters": {
-        "chapterCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ChapterCount",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -741,6 +894,42 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReviewedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourcePlatform": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourcePlatform",
+          "required": true,
+          "typeClasses": []
+        },
         "sourceUrl": {
           "dataType": {
             "type": "string"
@@ -750,13 +939,216 @@
           "required": true,
           "typeClasses": []
         },
+        "submissionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubmissionStatus",
+          "required": true,
+          "typeClasses": []
+        },
         "submittedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "SubmittedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
           "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.submit-from-narou",
+      "status": "ACTIVE"
+    },
+    "update-chapter-status": {
+      "apiName": "update-chapter-status",
+      "description": "Updates the publication status of a manga chapter, supporting transitions between draft, published, and withdrawn states.",
+      "displayName": "Update Chapter Status",
+      "operations": [
+        {
+          "objectTypeApiName": "MangaChapter",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "chapterNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ChapterNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "chapterStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChapterStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "chapterTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ChapterTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pageCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PageCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublicationDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -777,133 +1169,125 @@
           "required": true,
           "typeClasses": []
         },
-        "validationPassed": {
+        "wordCount": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "ValidationPassed",
-          "required": true,
+          "displayName": "WordCount",
+          "required": false,
           "typeClasses": []
         }
       },
-      "rid": "ri.action.submit-from-narou",
+      "rid": "ri.action.update-chapter-status",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-manga under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "IngestSubmission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,11 +1296,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedChapters",
+          "apiName": "producedTitles",
           "cardinality": "MANY",
-          "displayName": "producedChapters",
-          "linkTypeRid": "ri.IngestSubmission.ingest-produced-chapters.MangaChapter",
-          "objectTypeApiName": "MangaChapter",
+          "displayName": "producedTitles",
+          "linkTypeRid": "ri.IngestSubmission.ingest-yields-title.MangaTitle",
+          "objectTypeApiName": "MangaTitle",
           "status": "ACTIVE"
         }
       ],
@@ -924,7 +1308,7 @@
         "aliases": [],
         "apiName": "IngestSubmission",
         "datasources": [],
-        "description": "A record of content submitted from an external source such as Narou into the publishing workflow.",
+        "description": "A submission record for manga content ingested from external sources such as Narou.",
         "displayName": "Ingest Submission",
         "icon": {
           "color": "#2D72D2",
@@ -934,12 +1318,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chapterCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ChapterCount",
-            "rid": "ri.IngestSubmission.chapterCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IngestSubmission.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1006,12 +1390,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IngestSubmission.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IngestSubmission.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReviewedAt",
+            "rid": "ri.IngestSubmission.reviewedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourcePlatform": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourcePlatform",
+            "rid": "ri.IngestSubmission.sourcePlatform",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "sourceUrl": {
             "dataType": {
               "type": "string"
             },
             "displayName": "SourceUrl",
             "rid": "ri.IngestSubmission.sourceUrl",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submissionStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubmissionStatus",
+            "rid": "ri.IngestSubmission.submissionStatus",
             "status": {
               "type": "active"
             },
@@ -1053,18 +1497,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validationPassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "ValidationPassed",
-            "rid": "ri.IngestSubmission.validationPassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.IngestSubmission",
@@ -1076,7 +1508,7 @@
     "MangaChapter": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1085,29 +1517,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentTitle",
+          "apiName": "titleRef",
           "cardinality": "ONE",
-          "displayName": "parentTitle",
+          "displayName": "titleRef",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.MangaTitle.title-has-chapters.MangaChapter",
           "objectTypeApiName": "MangaTitle",
           "status": "ACTIVE"
         },
         {
-          "apiName": "readingRecords",
+          "apiName": "progressRecords",
           "cardinality": "MANY",
-          "displayName": "readingRecords",
-          "linkTypeRid": "ri.MangaChapter.chapter-has-reading-progress.ReadingProgress",
+          "displayName": "progressRecords",
+          "linkTypeRid": "ri.MangaChapter.chapter-has-progress.ReadingProgress",
           "objectTypeApiName": "ReadingProgress",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "sourceSubmission",
-          "cardinality": "ONE",
-          "displayName": "sourceSubmission",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IngestSubmission.ingest-produced-chapters.MangaChapter",
-          "objectTypeApiName": "IngestSubmission",
           "status": "ACTIVE"
         }
       ],
@@ -1115,7 +1538,7 @@
         "aliases": [],
         "apiName": "MangaChapter",
         "datasources": [],
-        "description": "A single chapter belonging to a manga title, tracking its publication lifecycle.",
+        "description": "An individual chapter belonging to a manga title, tracking its publication lifecycle.",
         "displayName": "Manga Chapter",
         "icon": {
           "color": "#2D72D2",
@@ -1125,12 +1548,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MangaChapter.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "chapterNumber": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "ChapterNumber",
             "rid": "ri.MangaChapter.chapterNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chapterStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ChapterStatus",
+            "rid": "ri.MangaChapter.chapterStatus",
             "status": {
               "type": "active"
             },
@@ -1209,24 +1656,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.MangaChapter.publishedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MangaChapter.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "pageCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PageCount",
+            "rid": "ri.MangaChapter.pageCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublicationDate",
+            "rid": "ri.MangaChapter.publicationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.MangaChapter.status",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MangaChapter.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1279,7 +1750,7 @@
     "MangaTag": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1288,11 +1759,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "taggedTitles",
+          "apiName": "titleRef",
           "cardinality": "ONE",
-          "displayName": "taggedTitles",
+          "displayName": "titleRef",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MangaTitle.title-carries-tag.MangaTag",
+          "linkTypeRid": "ri.MangaTitle.title-carries-tags.MangaTag",
           "objectTypeApiName": "MangaTitle",
           "status": "ACTIVE"
         }
@@ -1301,7 +1772,7 @@
         "aliases": [],
         "apiName": "MangaTag",
         "datasources": [],
-        "description": "A classification tag applied to manga titles for discovery and categorization.",
+        "description": "A classification tag that can be applied to manga titles for discovery and categorization.",
         "displayName": "Manga Tag",
         "icon": {
           "color": "#2D72D2",
@@ -1311,6 +1782,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MangaTag.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1365,6 +1848,42 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.MangaTag.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.MangaTag.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MangaTag.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MangaTag.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1441,7 +1960,7 @@
     "MangaTitle": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1461,8 +1980,44 @@
           "apiName": "tags",
           "cardinality": "MANY",
           "displayName": "tags",
-          "linkTypeRid": "ri.MangaTitle.title-carries-tag.MangaTag",
+          "linkTypeRid": "ri.MangaTitle.title-carries-tags.MangaTag",
           "objectTypeApiName": "MangaTag",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceSubmission",
+          "cardinality": "ONE",
+          "displayName": "sourceSubmission",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.IngestSubmission.ingest-yields-title.MangaTitle",
+          "objectTypeApiName": "IngestSubmission",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "progressRecord",
+          "cardinality": "ONE",
+          "displayName": "progressRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ReadingProgress.reader-tracks-title.MangaTitle",
+          "objectTypeApiName": "ReadingProgress",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.manga-publishing-workflow-to-repository-anchor.MangaTitle",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.manga-publishing-workflow-to-canonical-parent.MangaTitle",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1470,7 +2025,7 @@
         "aliases": [],
         "apiName": "MangaTitle",
         "datasources": [],
-        "description": "A manga work registered in the publishing workflow, identified by its AT Protocol record key.",
+        "description": "A manga work registered in the publishing workflow, serving as the root entity for chapters and tags.",
         "displayName": "Manga Title",
         "icon": {
           "color": "#2D72D2",
@@ -1480,12 +2035,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "authorHandle": {
+          "authorName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AuthorHandle",
-            "rid": "ri.MangaTitle.authorHandle",
+            "displayName": "AuthorName",
+            "rid": "ri.MangaTitle.authorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MangaTitle.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1540,6 +2107,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "genreCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GenreCategory",
+            "rid": "ri.MangaTitle.genreCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1552,24 +2131,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isSerialized": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.MangaTitle.isActive",
+            "displayName": "IsSerialized",
+            "rid": "ri.MangaTitle.isSerialized",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "narouId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NarouId",
-            "rid": "ri.MangaTitle.narouId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MangaTitle.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationStatus",
+            "rid": "ri.MangaTitle.publicationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MangaTitle.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1622,7 +2225,7 @@
     "ReadingProgress": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1631,11 +2234,19 @@
       },
       "linkTypes": [
         {
+          "apiName": "trackedTitles",
+          "cardinality": "MANY",
+          "displayName": "trackedTitles",
+          "linkTypeRid": "ri.ReadingProgress.reader-tracks-title.MangaTitle",
+          "objectTypeApiName": "MangaTitle",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "chapter",
           "cardinality": "ONE",
           "displayName": "chapter",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MangaChapter.chapter-has-reading-progress.ReadingProgress",
+          "linkTypeRid": "ri.MangaChapter.chapter-has-progress.ReadingProgress",
           "objectTypeApiName": "MangaChapter",
           "status": "ACTIVE"
         }
@@ -1644,7 +2255,7 @@
         "aliases": [],
         "apiName": "ReadingProgress",
         "datasources": [],
-        "description": "A record of a reader's progress through manga chapters, stored as a PDS record.",
+        "description": "A record tracking a reader's progress through manga chapters.",
         "displayName": "Reading Progress",
         "icon": {
           "color": "#2D72D2",
@@ -1654,6 +2265,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReadingProgress.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completionPercentage": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CompletionPercentage",
+            "rid": "ri.ReadingProgress.completionPercentage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1714,12 +2349,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastChapterRead": {
+          "isCompleted": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "LastChapterRead",
-            "rid": "ri.ReadingProgress.lastChapterRead",
+            "displayName": "IsCompleted",
+            "rid": "ri.ReadingProgress.isCompleted",
             "status": {
               "type": "active"
             },
@@ -1738,24 +2373,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "progressPercent": {
+          "lastReadChapter": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "ProgressPercent",
-            "rid": "ri.ReadingProgress.progressPercent",
+            "displayName": "LastReadChapter",
+            "rid": "ri.ReadingProgress.lastReadChapter",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "readerHandle": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReaderHandle",
-            "rid": "ri.ReadingProgress.readerHandle",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReadingProgress.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "readerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReaderId",
+            "rid": "ri.ReadingProgress.readerId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReadingProgress.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalSessions": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalSessions",
+            "rid": "ri.ReadingProgress.totalSessions",
             "status": {
               "type": "active"
             },
@@ -1792,54 +2463,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mangaPublishingWorkflowGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "mangaPublishingWorkflowGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.manga-publishing-workflow-to-repository-anchor.MangaTitle",
+          "objectTypeApiName": "MangaTitle",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mangaPublishingWorkflowDomainItems",
+          "cardinality": "MANY",
+          "displayName": "mangaPublishingWorkflowDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.manga-publishing-workflow-to-canonical-parent.MangaTitle",
+          "objectTypeApiName": "MangaTitle",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiManga",
-    "description": "Ontology for tracking manga titles, chapters, publication status, and reader progress across the AT Protocol PDS publishing pipeline.",
+    "description": "Ontology for the manga publishing lifecycle — titles, chapters, tags, ingest submissions, and reading progress — governed by the DomainGovernedArtifact interface and validated via Kotoba S-form OaC.",
     "displayName": "Manga Publishing Workflow Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-manga-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
